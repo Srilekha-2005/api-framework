@@ -1,16 +1,23 @@
 
 package tests;
+
 import framework.models.Post;
 import framework.clients.PostsClient;
+import framework.models.PostBuilder;
 import io.restassured.response.Response;
 import org.testng.Assert;
+import org.testng.Reporter;
+import org.testng.annotations.DataProvider;
+import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import org.testng.annotations.DataProvider;
+
 import java.io.InputStream;
-import framework.models.PostBuilder;
+
+@Listeners(ExtentReportListener.class)
 public class ProductTest {
+
     @DataProvider(name = "postData")
     public Object[][] getPostData() throws Exception {
 
@@ -34,12 +41,17 @@ public class ProductTest {
 
         return data;
     }
+
     @Test
     public void verifyGetPost() {
 
         PostsClient client = new PostsClient();
 
+        Reporter.log("Request: GET /posts/1", true);
+
         Response response = client.getPost(1);
+
+        Reporter.log("Response: " + response.asString(), true);
 
         Assert.assertEquals(response.statusCode(), 200);
         Assert.assertEquals(response.jsonPath().getInt("id"), 1);
@@ -48,12 +60,20 @@ public class ProductTest {
                 true
         );
     }
+
     @Test(dataProvider = "postData")
     public void verifyCreatePost(Post post) {
 
         PostsClient client = new PostsClient();
 
+        Reporter.log("Request: POST /posts", true);
+        Reporter.log("Request body: userId=" + post.getUserId()
+                + ", title=" + post.getTitle()
+                + ", body=" + post.getBody(), true);
+
         Response response = client.createPost(post);
+
+        Reporter.log("Response: " + response.asString(), true);
 
         PostAssertions.assertValidPost(response, post);
     }
