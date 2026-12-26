@@ -1,0 +1,17 @@
+[
+  {
+    "userId": 1,
+    "title": "SDET Practice",
+    "body": "Learning API automation"
+  },
+  {
+    "userId": 2,
+    "title": "Java Testing",
+    "body": "Learning TestNG"
+  },
+  {
+    "userId": 3,
+    "title": "Framework Design",
+    "body": "Learning reusable clients"
+  }
+]
